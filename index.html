@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOME LIFE | 理想の住まい探し</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>HOME LIFE</h1>
+    <nav>
+      <a href="#about">私たちについて</a>
+      <a href="#property">物件情報</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>理想の住まいを、あなたに。</h2>
+      <p>新しい暮らしの第一歩を、HOME LIFEと一緒に。</p>
+      <button onclick="showMessage()">物件について相談する</button>
+    </section>
+
+    <section id="about">
+      <h2>ABOUT</h2>
+      <p>HOME LIFEは、お客様一人ひとりに合った住まい探しをサポートする不動産会社です。</p>
+    </section>
+
+    <section id="search">
+      <h2>SEARCH</h2>
+      <p>あなたの希望に合った物件を探しましょう。</p>
+
+      <div class="search-box">
+        <label for="area">エリア</label>
+        <select id="area">
+          <option value="">エリアを選択</option>
+          <option value="品川区">品川区</option>
+          <option value="大田区">大田区</option>
+        </select>
+
+        <label for="rent">家賃の上限</label>
+        <select id="rent">
+          <option value="">家賃を選択</option>
+          <option value="70000">7万円以下</option>
+          <option value="80000">8万円以下</option>
+          <option value="90000">9万円以下</option>
+        </select>
+
+        <button onclick="searchProperty()">物件を検索する</button>
+
+<button type="button" onclick="resetSearch()">検索条件をリセット</button>
+      </div>
+
+      <p id="search-result"></p>
+    </section>
+
+    <section id="property">
+      <h2>PROPERTY</h2>
+      <p>おすすめの物件をご紹介します。</p>
+
+      
+<div class="property-list">
+
+  <div class="property-card">
+    <div class="property-image-wrap">
+      <span class="property-tag">おすすめ物件</span>
+      <img class="property-photo"
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600"
+        alt="サンライズマンション">
+    </div>
+
+    <h3>サンライズマンション</h3>
+    <p class="property-area">東京都品川区</p>
+
+    <p class="price">家賃 8.5万円</p>
+
+    <div class="property-features">
+      <span>1LDK</span>
+      <span>駅徒歩5分</span>
+    </div>
+
+    <a class="detail-link" href="sunrise.html">
+      物件詳細を見る →
+    </a>
+  </div>
+
+  <div class="property-card">
+    <div class="property-image-wrap">
+      <span class="property-tag">おすすめ物件</span>
+      <img class="property-photo"
+        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"
+        alt="グリーンハイツ">
+    </div>
+
+    <h3>グリーンハイツ</h3>
+    <p class="property-area">東京都大田区</p>
+
+    <p class="price">家賃 7.2万円</p>
+
+    <div class="property-features">
+      <span>1K</span>
+      <span>駅徒歩8分</span>
+    </div>
+
+    <a class="detail-link" href="green.html">
+      物件詳細を見る →
+    </a>
+  </div>
+
+</div>
+
+
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>CONTACT</h2>
+      <p>物件についてのご相談はこちらから。</p>
+
+      <form class="contact-form" onsubmit="sendMessage(event)">
+        <label for="name">お名前</label>
+        <input type="text" id="name" required>
+
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" required>
+
+        <label for="message">お問い合わせ内容</label>
+        <textarea id="message" rows="5" required></textarea>
+
+        <button type="submit">送信する</button>
+      </form>
+
+      <p id="contact-result"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 HOME LIFE</p>
+  </footer>
+
+  <script>
+    function showMessage() {
+      alert("お問い合わせありがとうございます！");
+    }
+
+    
+function searchProperty() {
+  const area = document.getElementById("area").value;
+  const rent = Number(document.getElementById("rent").value);
+
+  const cards = document.querySelectorAll(".property-card");
+  let count = 0;
+
+  cards.forEach(card => {
+    const cardText = card.textContent;
+    const priceText = card.querySelector(".price").textContent;
+    const cardRent = parseFloat(priceText.replace(/[^\d.]/g, ""));
+
+    const areaMatch = area === "" || cardText.includes(area);
+    const rentMatch = !rent || cardRent <= rent;
+
+    if (areaMatch && rentMatch) {
+      card.style.display = "block";
+      count++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  const result = document.getElementById("search-result");
+
+  if (count === 0) {
+    result.textContent = "条件に合う物件は見つかりませんでした。";
+  } else {
+    result.textContent = count + "件の物件が見つかりました！";
+  }
+
+  document.getElementById("property").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
+function resetSearch() {
+  document.getElementById("area").value = "";
+  document.getElementById("rent").value = "";
+
+  const cards = document.querySelectorAll(".property-card");
+
+  cards.forEach(card => {
+    card.style.display = "block";
+  });
+
+  document.getElementById("search-result").textContent =
+    "検索条件をリセットしました。";
+
+  document.getElementById("search").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+    function sendMessage(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+
+      document.getElementById("contact-result").textContent =
+        name + "さん、お問い合わせありがとうございます！（これはデモ表示です）";
+
+      event.target.reset();
+    }
+  </script>
+
+</body>
+</html>

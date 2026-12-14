@@ -1,0 +1,959 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+header {
+  background-color: #ffffff;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  color: #1e3a5f;
+  font-size: 28px;
+}
+
+nav a {
+  color: #333;
+  text-decoration: none;
+  margin-left: 25px;
+}
+
+.hero {
+  background-color: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero h2 {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+button {
+  background-color: #d6a85c;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+section:not(.hero) {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+section h2 {
+  color: #1e3a5f;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+section p {
+  line-height: 1.8;
+}
+
+footer {
+  background-color: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+.property-list {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.property-card {
+  background-color: white;
+  width: 300px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.property-image {
+  background-color: #dce5ed;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #526477;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+
+.property-card h3 {
+  color: #1e3a5f;
+  margin-bottom: 12px;
+}
+
+.property-card p {
+  margin-bottom: 8px;
+}
+
+.property-card .price {
+  color: #bd8737;
+  font-weight: bold;
+  font-size: 20px;
+}
+.property-photo {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav a {
+    margin: 0 5px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 80px 20px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .property-card {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+.search-box {
+  background-color: white;
+  max-width: 600px;
+  margin: 35px auto 0;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.search-box label {
+  text-align: left;
+  font-weight: bold;
+  color: #1e3a5f;
+}
+
+.search-box select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: white;
+}
+
+.search-box button {
+  margin-top: 15px;
+}
+
+#search-result {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #1e3a5f;
+}
+/* お問い合わせフォーム */
+.contact-form {
+  max-width: 600px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form label {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form button {
+  background-color: #c5a46d;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.contact-form button:hover {
+  background-color: #a98750;
+}
+
+#contact-result {
+  text-align: center;
+  color: #2d6a4f;
+  font-weight: bold;
+  margin-top: 20px;
+}
+/* 高級感のあるヘッダー */
+header {
+  background-color: #142536;
+  color: #ffffff;
+  padding: 22px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+header h1 {
+  color: #d6b77a;
+  font-size: 28px;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+header nav {
+  display: flex;
+  gap: 35px;
+}
+
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+header nav a:hover {
+  color: #d6b77a;
+}
+/* 高級感のあるメインビジュアル */
+.hero {
+  min-height: 520px;
+  padding: 100px 30px;
+  background:
+    linear-gradient(rgba(12, 25, 38, 0.55), rgba(12, 25, 38, 0.55)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h2 {
+  font-size: 46px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 17px;
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+}
+
+.hero button {
+  background-color: #d6b77a;
+  color: #142536;
+  border: none;
+  padding: 16px 38px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background-color: #ffffff;
+  transform: translateY(-3px);
+}
+/* 物件一覧のレイアウト */
+.property-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 25px;
+}
+
+/* 物件カード */
+.property-card {
+  background-color: #ffffff;
+  border: 1px solid #e8e3d9;
+  padding: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.property-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* 物件写真 */
+.property-photo {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* 物件名 */
+.property-card h3 {
+  margin-top: 22px;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.property-card h3 a {
+  color: #142536;
+  text-decoration: none;
+}
+
+.property-card h3 a:hover {
+  color: #b8965b;
+}
+
+/* 家賃 */
+.property-card .price {
+  color: #a98750;
+  font-size: 20px;
+  font-weight: bold;
+}
+/* サイト全体の高級感 */
+body {
+  background-color: #f8f7f4;
+  color: #263442;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.8;
+}
+
+/* 各セクションの余白 */
+section {
+  padding: 65px 25px;
+}
+
+/* セクション見出し */
+section h2 {
+  color: #142536;
+  font-size: 30px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* 説明文 */
+section > p {
+  text-align: center;
+  color: #777;
+}
+/* 高級感のある物件検索 */
+.search-box {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 35px;
+  background-color: #ffffff;
+  border: 1px solid #e5dfd3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.search-box label {
+  color: #142536;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.search-box select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd6ca;
+  background-color: #faf9f6;
+  font-size: 15px;
+  color: #333;
+}
+
+.search-box button {
+  margin-top: 15px;
+  padding: 16px;
+  background-color: #142536;
+  color: #d6b77a;
+  border: 1px solid #d6b77a;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background-color: #d6b77a;
+  color: #142536;
+}
+/* スマホ表示の調整 */
+@media (max-width: 768px) {
+
+  header {
+    padding: 18px 15px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  header nav {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  header nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 400px;
+    padding: 60px 20px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .property-list {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .property-photo {
+    height: 230px;
+  }
+
+  .search-box {
+    padding: 22px;
+  }
+
+  section {
+    padding: 45px 15px;
+  }
+
+  section h2 {
+    font-size: 25px;
+  }
+}
+/* お問い合わせセクション */
+#contact {
+  background-color: #f0eee8;
+  padding: 80px 25px;
+}
+
+#contact h2 {
+  color: #142536;
+  letter-spacing: 4px;
+}
+
+/* お問い合わせフォーム */
+.contact-form {
+  background-color: #ffffff;
+  padding: 40px;
+  border: 1px solid #e5dfd3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* 送信ボタン */
+.contact-form button {
+  background-color: #142536;
+  color: #d6b77a;
+  border: 1px solid #d6b77a;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #d6b77a;
+  color: #142536;
+}
+
+/* フッター */
+footer {
+  background-color: #142536;
+  color: #ffffff;
+  text-align: center;
+  padding: 30px;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+/* 物件詳細ページ */
+.detail-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 25px;
+}
+
+.breadcrumb {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.breadcrumb a {
+  color: #a98750;
+  text-decoration: none;
+}
+
+.detail-hero {
+  text-align: center;
+}
+
+.detail-label {
+  color: #b8965b;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.detail-hero h2 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.detail-main-photo {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+  margin-top: 30px;
+}
+
+.detail-content {
+  max-width: 850px;
+  margin: 50px auto;
+}
+
+.detail-price {
+  background: #142536;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-bottom: 50px;
+}
+
+.detail-price p {
+  color: #d6b77a;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.detail-price strong {
+  display: block;
+  font-size: 38px;
+  color: #d6b77a;
+}
+
+.detail-price span {
+  font-size: 12px;
+  color: #ddd;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 30px 0 60px;
+}
+
+.detail-table th,
+.detail-table td {
+  border-bottom: 1px solid #ddd6ca;
+  padding: 20px;
+  text-align: left;
+}
+
+.detail-table th {
+  width: 30%;
+  background: #f0eee8;
+  color: #142536;
+}
+
+.detail-contact {
+  text-align: center;
+  background: #f0eee8;
+  padding: 45px 20px;
+}
+
+.detail-contact button {
+  background: #142536;
+  color: #d6b77a;
+  border: 1px solid #d6b77a;
+  padding: 17px 35px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.detail-contact button:hover {
+  background: #d6b77a;
+  color: #142536;
+}
+
+.back-link {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.back-link a {
+  color: #a98750;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .detail-hero h2 {
+    font-size: 27px;
+  }
+
+  .detail-table th,
+  .detail-table td {
+    padding: 13px 10px;
+    font-size: 13px;
+  }
+
+  .detail-price strong {
+    font-size: 32px;
+  }
+}
+
+/* 物件カードのデザイン改良 */
+
+.property-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+.property-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  padding: 0 0 25px;
+}
+
+.property-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.property-photo {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.property-card h3 {
+  margin: 22px 20px 10px;
+  font-size: 21px;
+}
+
+.property-card h3 a {
+  color: #172b46;
+  text-decoration: none;
+}
+
+.property-card h3 a:hover {
+  color: #b3945b;
+}
+
+.property-card p {
+  margin: 9px 20px;
+  color: #666666;
+  font-size: 14px;
+}
+
+.property-card .price {
+  color: #a17c3c;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .property-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .property-photo {
+    height: 220px;
+  }
+}
+
+/* 物件カードの追加デザイン */
+
+.property-image-wrap {
+  position: relative;
+}
+
+.property-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #b3945b;
+  color: white;
+  padding: 7px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 3px;
+  z-index: 1;
+}
+
+.property-area {
+  color: #777;
+  font-size: 14px;
+}
+
+.property-features {
+  display: flex;
+  gap: 10px;
+  margin: 18px 20px;
+}
+
+.property-features span {
+  background: #f3f1ec;
+  color: #34445a;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.detail-link {
+  display: block;
+  margin: 20px;
+  padding: 13px;
+  background: #172b46;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.detail-link:hover {
+  background: #b3945b;
+  transform: translateY(-2px);
+}
+
+.property-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-6px);
+}
+
+/* =========================
+   HOME LIFE 全体デザイン仕上げ
+========================= */
+
+/* ページ全体 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #263447;
+  background: #faf9f6;
+  font-family: "Noto Sans JP", sans-serif;
+  line-height: 1.8;
+}
+
+/* ヘッダー */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+  letter-spacing: 3px;
+}
+
+header nav a {
+  transition: color 0.3s ease;
+}
+
+header nav a:hover {
+  color: #c6a66b;
+}
+
+/* セクション共通 */
+main section:not(.hero) {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+main section h2 {
+  color: #172b46;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* ABOUT */
+#about {
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+}
+
+#about p {
+  color: #666;
+  line-height: 2.2;
+}
+
+/* SEARCH */
+#search {
+  background: #f0eee8;
+  text-align: center;
+}
+
+.search-box {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.search-box select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin: 10px;
+}
+
+/* 検索結果 */
+#search-result {
+  font-weight: bold;
+  color: #a17c3c;
+  margin-top: 20px;
+}
+
+/* PROPERTY */
+#property {
+  max-width: 1200px;
+  margin: auto;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+/* CONTACT */
+#contact {
+  background: #f0eee8;
+  text-align: center;
+}
+
+/* フッター */
+footer {
+  background: #172b46;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+footer p {
+  margin: 0;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 768px) {
+  header {
+    position: relative;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  main section:not(.hero) {
+    padding: 55px 18px;
+  }
+
+  .search-box {
+    padding: 20px 12px;
+  }
+
+  .search-box select {
+    width: 90%;
+    margin: 8px 0;
+  }
+
+  #property {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
