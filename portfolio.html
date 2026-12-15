@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Web Creator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background: #f5f3ee;
+      color: #1e2b3c;
+      line-height: 1.8;
+    }
+
+    header {
+      background: #17283d;
+      color: white;
+      padding: 25px 8%;
+    }
+
+    header h1 {
+      letter-spacing: 3px;
+      font-size: 22px;
+    }
+
+    .hero {
+      background: #17283d;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero p {
+      color: #d7bd85;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 75px 25px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #c5a66b;
+      padding-bottom: 12px;
+    }
+
+    .about {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .work {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    .work-image {
+      background: #17283d;
+      color: #d7bd85;
+      padding: 75px 20px;
+      text-align: center;
+      font-size: 32px;
+      letter-spacing: 5px;
+    }
+
+    .work-content {
+      padding: 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eee8dc;
+      padding: 5px 13px;
+      margin: 5px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #17283d;
+      color: white;
+      text-decoration: none;
+      padding: 13px 28px;
+      margin-top: 20px;
+      border-radius: 5px;
+    }
+
+    .button:hover {
+      background: #c5a66b;
+      color: #17283d;
+    }
+
+    footer {
+      background: #17283d;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 29px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+    }
+ .work-screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+ </style>
+</head>
+
+<body>
+
+<header>
+  <h1>MY PORTFOLIO</h1>
+</header>
+
+<section class="hero">
+  <p>WEB CREATOR PORTFOLIO</p>
+  <h2>Web Design & Development</h2>
+  <p>想いを形にするWebサイト制作</p>
+</section>
+
+<section class="container">
+  <h2 class="section-title">ABOUT</h2>
+  <div class="about">
+    <p>
+      Web制作を学びながら、見やすく使いやすいデザインと、お客様の目的や条件に沿ったWebサイト制作を大切にしています。
+
+    <p>
+     HTML・CSS・JavaScriptを使用し、
+     利用する人の目線に立った、分かりやすく快適に使えるサイトづくりを目指しています。
+    </p>
+    </p>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">WORKS</h2>
+
+  <div class="work">
+   <img
+  src="home-life.png"
+  alt="HOME LIFEのトップページ"
+  class="work-screenshot"
+>
+    <div class="work-content">
+      <h3>HOME LIFE | 不動産サイト</h3>
+
+      <p>
+  住まい探しをサポートすることを目的に制作した不動産サイトです。
+</p>
+
+<p>
+  利用者が希望するエリアや家賃に合わせて物件を絞り込める検索機能を実装しました。
+  また、物件ごとの詳細ページを用意し、必要な情報を分かりやすく確認できる構成にしています。
+</p>
+
+<p>
+  見やすさと使いやすさを意識し、パソコン・スマートフォンの両方で快適に閲覧できるサイトを目指しました。
+</p>
+
+      <h4>実装した機能</h4>
+      <ul>
+       <li>　物件検索機能</li>
+        <li>　エリア・家賃による絞り込み</li>
+        <li>　物件詳細ページ</li>
+        <li>　スマートフォン対応</li>
+      </ul>
+
+      <h4>使用技術</h4>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+
+      <br>
+
+      <a class="button"
+         href="https://sn584hvk6s-star.github.io/home-life-portfolio/"
+         target="_blank">
+        制作サイトを見る
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>MY PORTFOLIO © 2026</p>
+</footer>
+
+</body>
+</html>
